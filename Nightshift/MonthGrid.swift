@@ -2,7 +2,6 @@ import SwiftUI
 
 struct MonthGrid: View {
     @Environment(Store.self) private var store
-    @Environment(\.accent) private var accent
     let year: Int
     let month: Int
     var compact = false
@@ -18,7 +17,7 @@ struct MonthGrid: View {
                     .frame(width: 26)
                 ForEach(0..<7, id: \.self) { index in
                     Text(weekdays[index])
-                        .foregroundStyle(index >= 5 ? accent : Color.secondary)
+                        .foregroundStyle(index >= 5 ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -27,7 +26,7 @@ struct MonthGrid: View {
                 GridRow {
                     Text(String(weekNumber(week)))
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(accent)
+                        .foregroundStyle(.tint)
                         .frame(width: 26)
                     ForEach(0..<7, id: \.self) { index in
                         if let date = week[index] {
@@ -63,7 +62,6 @@ struct MonthGrid: View {
 }
 
 struct DayCell: View {
-    @Environment(\.accent) private var accent
     let date: Date
     let shift: ShiftType?
     let overtime: Int
@@ -94,21 +92,20 @@ struct DayCell: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.5)
-        .foregroundStyle(shift != nil ? Color.black : today ? accent : Color.primary)
+        .foregroundStyle(shift != nil ? AnyShapeStyle(Color.black) : today ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
         .padding(.vertical, 6)
         .padding(.horizontal, 1)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(shift?.tint ?? card, in: RoundedRectangle(cornerRadius: 10))
         .overlay {
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(selected ? Color.primary : accent, lineWidth: selected ? 3 : today ? 2 : 0)
+                .strokeBorder(selected ? AnyShapeStyle(.primary) : AnyShapeStyle(.tint), lineWidth: selected ? 3 : today ? 2 : 0)
         }
     }
 }
 
 struct MiniMonth: View {
     @Environment(Store.self) private var store
-    @Environment(\.accent) private var accent
     let year: Int
     let month: Int
 
@@ -118,7 +115,7 @@ struct MiniMonth: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(monthName(month))
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(current ? accent : Color.primary)
+                .foregroundStyle(current ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
                 .lineLimit(1)
                 .padding(.bottom, 2)
             ForEach(0..<6, id: \.self) { row in
@@ -135,7 +132,7 @@ struct MiniMonth: View {
         .background(card, in: RoundedRectangle(cornerRadius: 14))
         .overlay {
             RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(accent, lineWidth: current ? 1.5 : 0)
+                .strokeBorder(.tint, lineWidth: current ? 1.5 : 0)
         }
     }
 

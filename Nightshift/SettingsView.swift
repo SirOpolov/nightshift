@@ -1,5 +1,6 @@
 import SwiftUI
 import QuickLook
+import GlassUI
 
 let fontSizes: [DynamicTypeSize] = [.small, .medium, .large, .xLarge, .xxLarge]
 let fontSizeNames = [String(localized: "Small"), String(localized: "Medium"), String(localized: "Normal"), String(localized: "Large"), String(localized: "Extra Large")]
@@ -44,7 +45,7 @@ struct SettingsView: View {
                                 accent = hex
                             } label: {
                                 Circle()
-                                    .fill(themeColor(hex))
+                                    .fill(resolvedAccent(brand, stored: hex).color)
                                     .frame(width: 28, height: 28)
                                     .overlay {
                                         if accent == hex {
@@ -57,7 +58,7 @@ struct SettingsView: View {
                             .buttonStyle(.borderless)
                         }
                     }
-                    ColorPicker("Custom Color", selection: Binding(get: { themeColor(accent) }, set: { accent = hexString($0) }), supportsOpacity: false)
+                    ColorPicker("Custom Color", selection: Binding(get: { resolvedAccent(brand, stored: accent).color }, set: { accent = hexString($0) }), supportsOpacity: false)
                     HStack {
                         Text("Hex")
                         TextField("#RRGGBB", text: $accent)

@@ -1,15 +1,12 @@
 import SwiftUI
+import GlassUI
+
+/// The look of Nightshift: the turquoise accent people may swap for a swatch or a colour of their own, rounded font.
+let brand = Brand(name: "Nightshift", accent: turquoiseAccent, accentPolicy: .selectable([turquoiseAccent] + accentSwatches), rounded: true)
 
 @main
 struct NightshiftApp: App {
     @State private var store = Store()
-    @AppStorage("theme") private var theme = 0
-    @AppStorage("fontSize") private var fontSize = 2
-    @AppStorage("accent") private var accentHex = ""
-
-    init() {
-        UserDefaults.standard.set([UserDefaults.standard.string(forKey: "language") ?? "en"], forKey: "AppleLanguages")
-    }
 
     var body: some Scene {
         WindowGroup {
@@ -25,11 +22,7 @@ struct NightshiftApp: App {
                 }
             }
             .environment(store)
-            .environment(\.accent, themeColor(accentHex))
-            .tint(themeColor(accentHex))
-            .fontDesign(.rounded)
-            .dynamicTypeSize(fontSizes[fontSize])
-            .preferredColorScheme(theme == 1 ? .light : theme == 2 ? .dark : nil)
+            .glassApp(brand)
         }
     }
 }

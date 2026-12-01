@@ -49,7 +49,6 @@ struct StatsView: View {
 
 struct MonthTile: View {
     @Environment(Store.self) private var store
-    @Environment(\.accent) private var accent
     let year: Int
     let month: Int
 
@@ -59,7 +58,7 @@ struct MonthTile: View {
         VStack(spacing: 4) {
             Text(monthName(month))
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(current ? accent : Color.primary)
+                .foregroundStyle(current ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
             Text(hours(minutes))
                 .font(.footnote)
                 .foregroundStyle(Color.secondary)
@@ -71,7 +70,7 @@ struct MonthTile: View {
         .background(card, in: RoundedRectangle(cornerRadius: 14))
         .overlay {
             RoundedRectangle(cornerRadius: 14)
-                .strokeBorder(accent, lineWidth: current ? 1.5 : 0)
+                .strokeBorder(.tint, lineWidth: current ? 1.5 : 0)
         }
     }
 }
@@ -159,7 +158,6 @@ struct MonthStatsView: View {
 
 struct WeekCard: View {
     @Environment(Store.self) private var store
-    @Environment(\.accent) private var accent
     let week: [Date?]
 
     var body: some View {
@@ -169,7 +167,7 @@ struct WeekCard: View {
             HStack {
                 Text("CW \(weekNumber(week))")
                     .font(.headline)
-                    .foregroundStyle(accent)
+                    .foregroundStyle(.tint)
                 Spacer()
                 Text(hours(stats.minutes))
                     .font(.headline)
