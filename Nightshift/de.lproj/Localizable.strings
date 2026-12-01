@@ -4,7 +4,6 @@
 "Add" = "Hinzufügen";
 "At most 23 hours and 59 minutes." = "Höchstens 23 Stunden und 59 Minuten.";
 "Calendar" = "Kalender";
-"Cancel" = "Abbrechen";
 "Choose a shift" = "Schicht wählen";
 "Count" = "Anzahl";
 "Created on %@ · 30 minute break deducted per work day · Only days up to today" = "Erstellt am %@ · Pro Arbeitstag 30 Minuten Pause abgezogen · Nur Tage bis heute";
@@ -15,6 +14,7 @@
 "Delete" = "Löschen";
 "Edit Shifts" = "Schichten anpassen";
 "End" = "Ende";
+"Enter a shift name." = "Gib einen Schichtnamen ein.";
 "Every entry and all overtime will be deleted. Your shifts stay." = "Alle Einträge und Überstunden werden gelöscht. Deine Schichten bleiben.";
 "Export PDF" = "PDF exportieren";
 "Export" = "Export";
@@ -29,7 +29,6 @@
 "Overtime %@" = "Überstunden %@";
 "Overtime worked" = "Überstunden gemacht";
 "Report %@" = "Auswertung %@";
-"Save" = "Speichern";
 "Settings" = "Einstellungen";
 "Shift description (e.g. early)" = "Schichtbeschreibung (z. B. früh)";
 "Shift name (e.g. F15)" = "Schichtname (z. B. F15)";

@@ -4,7 +4,6 @@
 "Add" = "Add";
 "At most 23 hours and 59 minutes." = "At most 23 hours and 59 minutes.";
 "Calendar" = "Calendar";
-"Cancel" = "Cancel";
 "Choose a shift" = "Choose a shift";
 "Count" = "Count";
 "Created on %@ · 30 minute break deducted per work day · Only days up to today" = "Created on %@ · 30 minute break deducted per work day · Only days up to today";
@@ -15,6 +14,7 @@
 "Delete" = "Delete";
 "Edit Shifts" = "Edit Shifts";
 "End" = "End";
+"Enter a shift name." = "Enter a shift name.";
 "Every entry and all overtime will be deleted. Your shifts stay." = "Every entry and all overtime will be deleted. Your shifts stay.";
 "Export PDF" = "Export PDF";
 "Export" = "Export";
@@ -29,7 +29,6 @@
 "Overtime %@" = "Overtime %@";
 "Overtime worked" = "Overtime worked";
 "Report %@" = "Report %@";
-"Save" = "Save";
 "Settings" = "Settings";
 "Shift description (e.g. early)" = "Shift description (e.g. early)";
 "Shift name (e.g. F15)" = "Shift name (e.g. F15)";

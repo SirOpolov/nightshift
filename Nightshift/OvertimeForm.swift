@@ -1,47 +1,33 @@
 import SwiftUI
 import GlassUI
 
+/// The errors of an overtime entry, which is at most 23 hours and 59 minutes. Empty fields count as 0.
+func overtimeErrors(hours: String, minutes: String) -> [String] {
+    (Int(hours) ?? 0) <= 23 && (Int(minutes) ?? 0) <= 59 ? [] : [tr("At most 23 hours and 59 minutes.")]
+}
+
 struct OvertimeForm: View {
     @Environment(Store.self) private var store
-    @Environment(\.dismiss) private var dismiss
     let date: Date
     @State private var hours = ""
     @State private var minutes = ""
     @State private var hoursSelection: TextSelection?
     @State private var minutesSelection: TextSelection?
 
-    private var valid: Bool {
-        (Int(hours) ?? 0) <= 23 && (Int(minutes) ?? 0) <= 59
+    private var total: Int {
+        (Int(hours) ?? 0) * 60 + (Int(minutes) ?? 0)
     }
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    field("Hours", $hours, $hoursSelection)
-                    field("Minutes", $minutes, $minutesSelection)
-                } footer: {
-                    if !valid {
-                        Text("At most 23 hours and 59 minutes.")
-                    }
-                }
-            }
-            .navigationTitle(tr("Overtime \(date.formatted(.dateTime.day().month(.twoDigits).locale(appLocale())))"))
-            .navigationBarTitleDisplayMode(.inline)
-            .safeAreaInset(edge: .bottom) {
-                HStack(spacing: 12) {
-                    Button("Save") {
-                        store.setOvertime((Int(hours) ?? 0) * 60 + (Int(minutes) ?? 0), on: date)
-                        dismiss()
-                    }
-                    .buttonStyle(.glassProminent)
-                    .disabled(!valid)
-                    Button("Cancel") {
-                        dismiss()
-                    }
-                    .buttonStyle(.glass)
-                }
-                .padding(.vertical, 8)
+        let errors = overtimeErrors(hours: hours, minutes: minutes)
+        FormSheet(LocalizedStringKey(tr("Overtime \(date.formatted(.dateTime.day().month(.twoDigits).locale(appLocale())))")), isDirty: total != store.overtimeMinutes(on: date), errors: errors) {
+            store.setOvertime(total, on: date)
+        } content: {
+            Section {
+                field("Hours", $hours, $hoursSelection)
+                field("Minutes", $minutes, $minutesSelection)
+            } footer: {
+                ErrorText(errors)
             }
         }
         .onAppear {
@@ -54,11 +40,11 @@ struct OvertimeForm: View {
     }
 
     private func field(_ label: LocalizedStringKey, _ text: Binding<String>, _ selection: Binding<TextSelection?>) -> some View {
-        HStack {
-            Text(label)
+        LabeledContent(label) {
             TextField("0", text: text, selection: selection)
                 .keyboardType(.numberPad)
                 .multilineTextAlignment(.trailing)
+                .monospacedDigit()
                 .onChange(of: text.wrappedValue) {
                     let digits = String(text.wrappedValue.filter { ("0"..."9").contains($0) }.prefix(2))
                     if digits != text.wrappedValue {
