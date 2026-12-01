@@ -26,6 +26,7 @@ struct NightshiftApp: App {
                 }
             }
             .environment(store)
+            .toast($store.saveError)
             .glassApp(brand)
         }
     }

@@ -1,25 +1,36 @@
 import Foundation
 import Observation
+import GlassUI
 import GlassCalendar
+
+/// The decoded content of a JSON file, nil when there is no file. A file that cannot be read is first copied to
+/// "<name>.damaged.json", so the next save cannot overwrite what is left of it.
+func loadJSON<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
+    guard let data = try? Data(contentsOf: url) else { return nil }
+    if let value = try? JSONDecoder().decode(type, from: data) {
+        return value
+    }
+    let copy = url.deletingPathExtension().appendingPathExtension("damaged.json")
+    try? FileManager.default.removeItem(at: copy)
+    try? FileManager.default.copyItem(at: url, to: copy)
+    return nil
+}
 
 @Observable
 class Store {
     var entries: [String: String] = [:]
     private(set) var overtime: [String: Int] = [:]
     private(set) var shiftTypes: [ShiftType] = []
+    var saveError: String?
     private let file = URL.documentsDirectory.appending(path: "entries.json")
     private let shiftFile = URL.documentsDirectory.appending(path: "schichten.json")
     private let overtimeFile = URL.documentsDirectory.appending(path: "overtime.json")
     private let colors = ["#F8C8DC", "#A8E6CF", "#FFCBA4", "#D7BDE2", "#B5D8F7", "#FFF3A3"]
 
     init() {
-        if let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode([String: String].self, from: data) {
-            entries = saved
-        }
-        if let data = try? Data(contentsOf: overtimeFile), let saved = try? JSONDecoder().decode([String: Int].self, from: data) {
-            overtime = saved
-        }
-        if let data = try? Data(contentsOf: shiftFile), let saved = try? JSONDecoder().decode([ShiftType].self, from: data) {
+        entries = loadJSON([String: String].self, from: file) ?? [:]
+        overtime = loadJSON([String: Int].self, from: overtimeFile) ?? [:]
+        if let saved = loadJSON([ShiftType].self, from: shiftFile) {
             shiftTypes = saved
         } else {
             shiftTypes = startShifts(hasEntries: !entries.isEmpty)
@@ -87,14 +98,22 @@ class Store {
     }
 
     private func save() {
-        try? JSONEncoder().encode(entries).write(to: file)
+        write(entries, to: file)
     }
 
     private func saveOvertime() {
-        try? JSONEncoder().encode(overtime).write(to: overtimeFile)
+        write(overtime, to: overtimeFile)
     }
 
     private func saveShifts() {
-        try? JSONEncoder().encode(shiftTypes).write(to: shiftFile)
+        write(shiftTypes, to: shiftFile)
+    }
+
+    private func write<T: Encodable>(_ value: T, to url: URL) {
+        do {
+            try JSONEncoder().encode(value).write(to: url, options: .atomic)
+        } catch {
+            saveError = tr("Your changes could not be saved. \(error.localizedDescription)")
+        }
     }
 }
