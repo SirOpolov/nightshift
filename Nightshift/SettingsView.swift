@@ -1,6 +1,7 @@
 import SwiftUI
 import QuickLook
 import GlassUI
+import GlassCalendar
 
 /// Moves the font size of Nightshift 1.2 (0 to 4, small to extra large) to the glass text size (1 to 5) once.
 /// An existing text size stays. Without a font size the text size keeps following the iPhone.
@@ -11,7 +12,7 @@ func migrateTextSize(_ defaults: UserDefaults) {
 
 struct SettingsView: View {
     @Environment(Store.self) private var store
-    @State private var exportYear = calendar.component(.year, from: .now)
+    @State private var exportYear = isoCalendar().component(.year, from: .now)
     @State private var pdf: URL?
 
     var body: some View {
@@ -65,6 +66,6 @@ struct SettingsView: View {
 
     private var years: [Int] {
         let used = store.entries.keys.compactMap { Int($0.prefix(4)) }
-        return Set(used + [calendar.component(.year, from: .now)]).sorted()
+        return Set(used + [isoCalendar().component(.year, from: .now)]).sorted()
     }
 }

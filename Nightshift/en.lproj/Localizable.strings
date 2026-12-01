@@ -9,7 +9,6 @@
 "Count" = "Count";
 "Created on %@ · 30 minute break deducted per work day · Only days up to today" = "Created on %@ · 30 minute break deducted per work day · Only days up to today";
 "CW %lld" = "CW %lld";
-"CW" = "CW";
 "Delete %lld shifts?" = "Delete %lld shifts?";
 "Delete All Data" = "Delete All Data";
 "Delete shift?" = "Delete shift?";
@@ -19,12 +18,10 @@
 "Every entry and all overtime will be deleted. Your shifts stay." = "Every entry and all overtime will be deleted. Your shifts stay.";
 "Export PDF" = "Export PDF";
 "Export" = "Export";
-"Fr" = "Fr";
 "Frei" = "Day off";
 "Hours worked" = "Hours worked";
 "Hours" = "Hours";
 "Minutes" = "Minutes";
-"Mo" = "Mo";
 "Month" = "Month";
 "Months" = "Months";
 "New Shift" = "New Shift";
@@ -32,7 +29,6 @@
 "Overtime %@" = "Overtime %@";
 "Overtime worked" = "Overtime worked";
 "Report %@" = "Report %@";
-"Sa" = "Sa";
 "Save" = "Save";
 "Settings" = "Settings";
 "Shift description (e.g. early)" = "Shift description (e.g. early)";
@@ -41,18 +37,14 @@
 "Shifts" = "Shifts";
 "Start" = "Start";
 "Statistics" = "Statistics";
-"Su" = "Su";
 "Tap the end day" = "Tap the end day";
 "Tap the start day" = "Tap the start day";
-"Th" = "Th";
 "This shift name already exists." = "This shift name already exists.";
 "Time" = "Time";
 "Total" = "Total";
-"Tu" = "Tu";
 "Urlaub" = "Vacation";
 "Vacation days" = "Vacation days";
 "Vacation" = "Vacation";
-"We" = "We";
 "Work days" = "Work days";
 "Year" = "Year";
 "Yearly report as PDF to share, save or print." = "Yearly report as PDF to share, save or print.";

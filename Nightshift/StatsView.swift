@@ -1,15 +1,16 @@
 import SwiftUI
 import GlassUI
+import GlassCalendar
 
 struct StatsView: View {
     @Environment(Store.self) private var store
-    @State private var year = calendar.component(.year, from: .now)
+    @State private var year = isoCalendar().component(.year, from: .now)
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
-                    SummaryCard(stats: store.stats(from: day(year, 1, 1), to: day(year, 12, 31)))
+                    SummaryCard(stats: store.stats(from: date(year, 1, 1), to: date(year, 12, 31)))
                     HStack {
                         Text("Year")
                             .font(.headline)
@@ -42,7 +43,7 @@ struct StatsView: View {
     }
 
     private var years: [Int] {
-        let current = calendar.component(.year, from: .now)
+        let current = isoCalendar().component(.year, from: .now)
         let used = store.entries.keys.compactMap { Int($0.prefix(4)) }
         return Set(used + [current, year]).sorted()
     }
@@ -54,13 +55,13 @@ struct MonthTile: View {
     let month: Int
 
     var body: some View {
-        let current = calendar.isDate(day(year, month, 1), equalTo: .now, toGranularity: .month)
-        let minutes = store.stats(from: day(year, month, 1), to: lastDay(year, month)).minutes
+        let current = monthKey(.now) == monthKey(year: year, month: month)
+        let minutes = store.stats(from: date(year, month, 1), to: date(year, month, daysInMonth(year: year, month: month))).minutes
         VStack(spacing: 4) {
             Text(monthName(month))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(current ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
-            Text(hours(minutes))
+            Text(hoursText(minutes))
                 .font(.footnote)
                 .foregroundStyle(Color.secondary)
         }
@@ -108,7 +109,7 @@ struct SummaryCard: View {
                         Spacer()
                         Text(String(count) + "×")
                             .foregroundStyle(Color.secondary)
-                        Text(shift.start == nil ? "" : hours(count * shift.minutes))
+                        Text(shift.start == nil ? "" : hoursText(count * shift.minutes))
                             .fontWeight(.medium)
                             .frame(width: 84, alignment: .trailing)
                     }
@@ -127,7 +128,7 @@ struct SummaryCard: View {
             Text(label)
                 .font(.subheadline.weight(.medium))
                 .opacity(0.7)
-            Text(hours(minutes))
+            Text(hoursText(minutes))
                 .font(.system(size: 40, weight: .bold, design: .rounded))
         }
         .lineLimit(1)
@@ -144,15 +145,15 @@ struct MonthStatsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                SummaryCard(stats: store.stats(from: day(year, month, 1), to: lastDay(year, month)))
-                MonthGrid(year: year, month: month, compact: true)
+                SummaryCard(stats: store.stats(from: date(year, month, 1), to: date(year, month, daysInMonth(year: year, month: month))))
+                ShiftGrid(year: year, month: month, compact: true)
                 ForEach(weeks(year: year, month: month), id: \.self) { week in
                     WeekCard(week: week)
                 }
             }
             .padding(16)
         }
-        .navigationTitle(monthName(month) + " " + String(year))
+        .navigationTitle(monthTitle(year: year, month: month))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -166,17 +167,17 @@ struct WeekCard: View {
         let stats = store.stats(from: days[0], to: days[days.count - 1])
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("CW \(weekNumber(week))")
+                Text("CW \(weekNumber(week) ?? 0)")
                     .font(.headline)
                     .foregroundStyle(.tint)
                 Spacer()
-                Text(hours(stats.minutes))
+                Text(hoursText(stats.minutes))
                     .font(.headline)
             }
             ForEach(0..<7, id: \.self) { index in
-                if let date = week[index], let shift = store.shift(on: date) {
+                if let day = week[index], let shift = store.shift(on: day) {
                     HStack {
-                        Text(weekdays[index] + " " + String(calendar.component(.day, from: date)) + ".")
+                        Text(weekdaySymbols()[index] + " " + String(isoCalendar().component(.day, from: day)) + ".")
                             .frame(width: 60, alignment: .leading)
                         Text(shift.label)
                             .foregroundStyle(.black)
@@ -184,10 +185,10 @@ struct WeekCard: View {
                             .padding(.vertical, 4)
                             .background(shift.tint, in: Capsule())
                         Spacer()
-                        Text(shift.start == nil ? "" : hours(shift.minutes))
+                        Text(shift.start == nil ? "" : hoursText(shift.minutes))
                     }
                     .font(.subheadline)
-                    .opacity(date > .now ? 0.5 : 1)
+                    .opacity(dayKey(day) > dayKey(.now) ? 0.5 : 1)
                 }
             }
         }

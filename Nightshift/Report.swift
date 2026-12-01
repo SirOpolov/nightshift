@@ -1,5 +1,6 @@
 import SwiftUI
 import GlassUI
+import GlassCalendar
 
 struct YearReport {
     let year: Int
@@ -10,8 +11,8 @@ struct YearReport {
     init(store: Store, year: Int) {
         self.year = year
         shifts = store.shiftTypes
-        months = (1...12).map { store.stats(from: day(year, $0, 1), to: lastDay(year, $0)) }
-        total = store.stats(from: day(year, 1, 1), to: day(year, 12, 31))
+        months = (1...12).map { store.stats(from: date(year, $0, 1), to: date(year, $0, daysInMonth(year: year, month: $0))) }
+        total = store.stats(from: date(year, 1, 1), to: date(year, 12, 31))
     }
 
     func workDays(_ stats: Stats) -> Int {
@@ -47,7 +48,7 @@ struct ReportPage: View {
                     .foregroundStyle(Color.gray)
             }
             HStack(spacing: 30) {
-                summary("Hours", hours(report.total.minutes))
+                summary("Hours", hoursText(report.total.minutes))
                 summary("Work days", String(report.workDays(report.total)))
                 summary("Vacation days", String(report.total.vacationDays))
             }
@@ -56,18 +57,18 @@ struct ReportPage: View {
                 header: [tr("Month"), tr("Work days"), tr("Vacation"), tr("Hours")],
                 rows: (0..<12).map { index in
                     let stats = report.months[index]
-                    return [monthName(index + 1), String(report.workDays(stats)), String(stats.vacationDays), hours(stats.minutes)]
+                    return [monthName(index + 1), String(report.workDays(stats)), String(stats.vacationDays), hoursText(stats.minutes)]
                 },
-                total: [tr("Total"), String(report.workDays(report.total)), String(report.total.vacationDays), hours(report.total.minutes)]
+                total: [tr("Total"), String(report.workDays(report.total)), String(report.total.vacationDays), hoursText(report.total.minutes)]
             )
             ReportTable(
                 title: "Shifts",
                 header: [tr("Shift"), tr("Time"), tr("Count"), tr("Hours")],
                 rows: report.shifts.map { shift in
                     let count = report.total.counts[shift.id] ?? 0
-                    return [shift.label, shift.time, String(count), hours(count * shift.minutes)]
+                    return [shift.label, shift.time, String(count), hoursText(count * shift.minutes)]
                 },
-                total: [tr("Total"), "", String(report.total.counts.values.reduce(0, +)), hours(report.total.minutes)]
+                total: [tr("Total"), "", String(report.total.counts.values.reduce(0, +)), hoursText(report.total.minutes)]
             )
             Spacer(minLength: 0)
         }

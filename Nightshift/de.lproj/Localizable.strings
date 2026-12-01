@@ -9,7 +9,6 @@
 "Count" = "Anzahl";
 "Created on %@ · 30 minute break deducted per work day · Only days up to today" = "Erstellt am %@ · Pro Arbeitstag 30 Minuten Pause abgezogen · Nur Tage bis heute";
 "CW %lld" = "KW %lld";
-"CW" = "KW";
 "Delete %lld shifts?" = "%lld Schichten löschen?";
 "Delete All Data" = "Alle Daten löschen";
 "Delete shift?" = "Schicht löschen?";
@@ -19,12 +18,10 @@
 "Every entry and all overtime will be deleted. Your shifts stay." = "Alle Einträge und Überstunden werden gelöscht. Deine Schichten bleiben.";
 "Export PDF" = "PDF exportieren";
 "Export" = "Export";
-"Fr" = "Fr";
 "Frei" = "Frei";
 "Hours worked" = "Stunden gearbeitet";
 "Hours" = "Stunden";
 "Minutes" = "Minuten";
-"Mo" = "Mo";
 "Month" = "Monat";
 "Months" = "Monate";
 "New Shift" = "Neue Schicht";
@@ -32,7 +29,6 @@
 "Overtime %@" = "Überstunden %@";
 "Overtime worked" = "Überstunden gemacht";
 "Report %@" = "Auswertung %@";
-"Sa" = "Sa";
 "Save" = "Speichern";
 "Settings" = "Einstellungen";
 "Shift description (e.g. early)" = "Schichtbeschreibung (z. B. früh)";
@@ -41,18 +37,14 @@
 "Shifts" = "Schichten";
 "Start" = "Beginn";
 "Statistics" = "Auswertung";
-"Su" = "So";
 "Tap the end day" = "Endtag tippen";
 "Tap the start day" = "Starttag tippen";
-"Th" = "Do";
 "This shift name already exists." = "Diesen Schichtnamen gibt es schon.";
 "Time" = "Zeit";
 "Total" = "Gesamt";
-"Tu" = "Di";
 "Urlaub" = "Urlaub";
 "Vacation days" = "Urlaubstage";
 "Vacation" = "Urlaub";
-"We" = "Mi";
 "Work days" = "Arbeitstage";
 "Year" = "Jahr";
 "Yearly report as PDF to share, save or print." = "Jahresauswertung als PDF zum Teilen, Speichern oder Drucken.";

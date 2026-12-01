@@ -1,5 +1,6 @@
 import SwiftUI
 import GlassUI
+import GlassCalendar
 
 struct ShiftEditor: View {
     @Environment(Store.self) private var store
@@ -69,8 +70,8 @@ struct ShiftForm: View {
     @Environment(\.dismiss) private var dismiss
     @State private var id = ""
     @State private var name = ""
-    @State private var start = calendar.date(bySettingHour: 6, minute: 0, second: 0, of: .now)!
-    @State private var end = calendar.date(bySettingHour: 14, minute: 0, second: 0, of: .now)!
+    @State private var start = isoCalendar().date(bySettingHour: 6, minute: 0, second: 0, of: .now)!
+    @State private var end = isoCalendar().date(bySettingHour: 14, minute: 0, second: 0, of: .now)!
 
     private var valid: Bool {
         !id.isEmpty && !store.shiftTypes.contains { $0.id == id }
@@ -111,7 +112,7 @@ struct ShiftForm: View {
     }
 
     private func time(_ date: Date) -> String {
-        let parts = calendar.dateComponents([.hour, .minute], from: date)
+        let parts = isoCalendar().dateComponents([.hour, .minute], from: date)
         return String(format: "%02d:%02d", parts.hour!, parts.minute!)
     }
 }

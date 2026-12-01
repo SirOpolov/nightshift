@@ -1,10 +1,11 @@
 import SwiftUI
 import GlassUI
+import GlassCalendar
 
 struct CalendarView: View {
     @Environment(Store.self) private var store
-    @State private var year = calendar.component(.year, from: .now)
-    @State private var month = calendar.component(.month, from: .now)
+    @State private var year = isoCalendar().component(.year, from: .now)
+    @State private var month = isoCalendar().component(.month, from: .now)
     @State private var showYear = false
     @State private var editing = false
     @State private var tool: String?
@@ -84,7 +85,7 @@ struct CalendarView: View {
     }
 
     private var title: String {
-        showYear ? String(year) : monthName(month) + " " + String(year)
+        showYear ? String(year) : monthTitle(year: year, month: month)
     }
 
     private var hint: String {
@@ -95,8 +96,8 @@ struct CalendarView: View {
     }
 
     private var monthView: some View {
-        MonthGrid(year: year, month: month, selected: start, overtimeDay: $overtimeDay) { date in
-            tapped(date)
+        ShiftGrid(year: year, month: month, selected: start, overtimeDay: $overtimeDay) { day in
+            tapped(day)
         }
         .padding(.top, 8)
         .padding(.bottom, editing ? 8 : 84)
@@ -115,14 +116,9 @@ struct CalendarView: View {
 
     private var yearView: some View {
         ScrollView {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
-                ForEach(1...12, id: \.self) { number in
-                    MiniMonth(year: year, month: number)
-                        .onTapGesture {
-                            month = number
-                            showYear = false
-                        }
-                }
+            YearGrid(year: year, fill: { store.shift(on: $0)?.tint }) { number in
+                month = number
+                showYear = false
             }
             .padding(.top, 8)
             .padding(.bottom, 84)
@@ -169,19 +165,19 @@ struct CalendarView: View {
         }
     }
 
-    private func tapped(_ date: Date) {
+    private func tapped(_ day: Date) {
         guard editing else {
-            overtimeDay = date
+            overtimeDay = day
             return
         }
         guard let tool else { return }
         guard let first = start else {
-            start = date
+            start = day
             return
         }
-        if date >= first {
+        if dayKey(day) >= dayKey(first) {
             let shift = store.shiftTypes.first { $0.id == tool }
-            store.set(shift, from: first, to: date)
+            store.set(shift, from: first, to: day)
         }
         start = nil
     }

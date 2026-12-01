@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import GlassCalendar
 
 @Observable
 class Store {
@@ -36,10 +37,8 @@ class Store {
     }
 
     func set(_ shift: ShiftType?, from start: Date, to end: Date) {
-        var date = start
-        while date <= end {
-            entries[dayKey(date)] = shift?.id
-            date = calendar.date(byAdding: .day, value: 1, to: date)!
+        for key in dayKeys(from: start, to: end) {
+            entries[key] = shift?.id
         }
         save()
     }
