@@ -1,6 +1,7 @@
 import SwiftUI
 import GlassUI
 import GlassCalendar
+import GlassExport
 
 struct YearReport {
     let year: Int
@@ -20,40 +21,19 @@ struct YearReport {
     }
 }
 
-@MainActor
-func renderReport(_ report: YearReport) -> URL? {
-    let url = URL.temporaryDirectory.appending(path: tr("Nightshift Report \(String(report.year))") + ".pdf")
-    var box = CGRect(x: 0, y: 0, width: 595, height: 842)
-    guard let context = CGContext(url as CFURL, mediaBox: &box, nil) else { return nil }
-    let renderer = ImageRenderer(content: ReportPage(report: report).environment(\.colorScheme, .light))
-    renderer.render { _, draw in
-        context.beginPDFPage(nil)
-        draw(context)
-        context.endPDFPage()
-    }
-    context.closePDF()
-    return url
-}
-
-struct ReportPage: View {
+/// The yearly report as a printable page in the app language: totals, then a table of the months and of the shifts.
+struct YearReportPage: View {
     let report: YearReport
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Report \(String(report.year))")
-                    .font(.system(size: 24, weight: .bold))
-                Text("Created on \(today) · 30 minute break deducted per work day · Only days up to today")
-                    .font(.system(size: 9))
-                    .foregroundStyle(Color.gray)
-            }
+        ReportPage(title: tr("Report \(String(report.year))"), subtitle: "Nightshift", footer: tr("Created on \(today) · 30 minute break deducted per work day · Only days up to today")) {
             HStack(spacing: 30) {
-                summary("Hours", hoursText(report.total.minutes))
-                summary("Work days", String(report.workDays(report.total)))
-                summary("Vacation days", String(report.total.vacationDays))
+                summary(tr("Hours"), hoursText(report.total.minutes))
+                summary(tr("Work days"), String(report.workDays(report.total)))
+                summary(tr("Vacation days"), String(report.total.vacationDays))
             }
             ReportTable(
-                title: "Months",
+                title: tr("Months"),
                 header: [tr("Month"), tr("Work days"), tr("Vacation"), tr("Hours")],
                 rows: (0..<12).map { index in
                     let stats = report.months[index]
@@ -62,7 +42,7 @@ struct ReportPage: View {
                 total: [tr("Total"), String(report.workDays(report.total)), String(report.total.vacationDays), hoursText(report.total.minutes)]
             )
             ReportTable(
-                title: "Shifts",
+                title: tr("Shifts"),
                 header: [tr("Shift"), tr("Time"), tr("Count"), tr("Hours")],
                 rows: report.shifts.map { shift in
                     let count = report.total.counts[shift.id] ?? 0
@@ -70,34 +50,29 @@ struct ReportPage: View {
                 },
                 total: [tr("Total"), "", String(report.total.counts.values.reduce(0, +)), hoursText(report.total.minutes)]
             )
-            Spacer(minLength: 0)
         }
-        .padding(48)
-        .frame(width: 595, height: 842, alignment: .topLeading)
-        .foregroundStyle(Color.black)
-        .background(Color.white)
     }
 
-    private func summary(_ label: LocalizedStringKey, _ value: String) -> some View {
+    private func summary(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label)
+            Text(verbatim: label)
                 .font(.system(size: 9))
                 .foregroundStyle(Color.gray)
-            Text(value)
+            Text(verbatim: value)
                 .font(.system(size: 18, weight: .semibold))
         }
     }
 }
 
 struct ReportTable: View {
-    let title: LocalizedStringKey
+    let title: String
     let header: [String]
     let rows: [[String]]
     let total: [String]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title)
+            Text(verbatim: title)
                 .font(.system(size: 13, weight: .semibold))
             VStack(spacing: 0) {
                 line(header)
@@ -127,7 +102,7 @@ struct ReportTable: View {
     private func line(_ cells: [String]) -> some View {
         HStack(spacing: 0) {
             ForEach(cells.indices, id: \.self) { index in
-                Text(cells[index])
+                Text(verbatim: cells[index])
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: index == 0 ? .leading : .trailing)
             }
@@ -138,5 +113,5 @@ struct ReportTable: View {
 }
 
 private var today: String {
-    Date.now.formatted(date: .numeric, time: .omitted)
+    Date.now.formatted(Date.FormatStyle(date: .numeric, time: .omitted).locale(appLocale()))
 }

@@ -25,7 +25,7 @@ A lightweight shift planner for the iPhone. No account, no cloud. Enter your shi
 - **Your own shifts.** Name, description, start and end as you like. Vacation and Day off are always there.
 - **Overtime.** Tap a day and enter hours and minutes. The day shows it in small print.
 - **Statistics.** Hours worked and overtime per year, month and week, vacation days and a count per shift. A 30 minute break is deducted per work day, only days up to today count.
-- **PDF export.** Yearly report to share, save or print.
+- **PDF and PNG export.** Yearly report to share, save or print.
 - **English or German.** English by default, switch in **Settings → Language**.
 - **Yours.** Light, dark or automatic, your own accent color, five font sizes.
 

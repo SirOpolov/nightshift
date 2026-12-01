@@ -16,7 +16,7 @@
 "End" = "Ende";
 "Enter a shift name." = "Gib einen Schichtnamen ein.";
 "Every entry and all overtime will be deleted. Your shifts stay." = "Alle Einträge und Überstunden werden gelöscht. Deine Schichten bleiben.";
-"Export PDF" = "PDF exportieren";
+"Export Report" = "Auswertung exportieren";
 "Export" = "Export";
 "Frei" = "Frei";
 "Hours worked" = "Stunden gearbeitet";
@@ -46,4 +46,4 @@
 "Vacation" = "Urlaub";
 "Work days" = "Arbeitstage";
 "Year" = "Jahr";
-"Yearly report as PDF to share, save or print." = "Jahresauswertung als PDF zum Teilen, Speichern oder Drucken.";
+"Yearly report as PDF or PNG to share, save or print." = "Jahresauswertung als PDF oder PNG zum Teilen, Speichern oder Drucken.";
