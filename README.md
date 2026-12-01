@@ -26,8 +26,8 @@ A lightweight shift planner for the iPhone. No account, no cloud. Enter your shi
 - **Overtime.** Tap a day and enter hours and minutes. The day shows it in small print.
 - **Statistics.** Hours worked and overtime per year, month and week, vacation days and a count per shift. A 30 minute break is deducted per work day, only days up to today count.
 - **PDF and PNG export.** Yearly report to share, save or print.
-- **English or German.** English by default, switch in **Settings → Language**.
-- **Yours.** Light, dark or automatic, your own accent color, five font sizes.
+- **English or German.** Follows the iPhone language, switch in **Settings → Language**, every text changes at once.
+- **Yours.** Light, dark or automatic, your own accent color, the iPhone text size or one of five sizes.
 
 ## Install
 
@@ -99,10 +99,10 @@ When the signature expires (7 days or 1 year) the app no longer opens, but the d
 GitHub Actions generates the project with [XcodeGen](https://github.com/yonaskolb/XcodeGen), runs the tests and builds an unsigned `Nightshift.ipa` on every push to `main`. A `v*` tag publishes it as a release.
 
 ```sh
-git tag v1.2.1 && git push origin v1.2.1
+git tag v1.3.0 && git push origin v1.3.0
 ```
 
-Texts are written in English in the code, German lives in `Nightshift/de.lproj`.
+Theme, settings, calendar, forms and export come from [glass-skeleton](https://github.com/SirOpolov/glass-skeleton). Texts are written in English in the code, German lives in `Nightshift/de.lproj`.
 
 ## Support
 
