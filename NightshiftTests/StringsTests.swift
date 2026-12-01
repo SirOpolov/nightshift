@@ -16,7 +16,16 @@ final class StringsTests: XCTestCase {
     }
 
     func testOnlyVacationAndDayOffAreTranslated() {
-        XCTAssertEqual(ShiftType(id: "Add", name: "", start: nil, end: nil, color: "#FFFFFF", vacation: false).title, "Add")
-        XCTAssertNotEqual(ShiftType(id: "Frei", name: "", start: nil, end: nil, color: "#FFFFFF", vacation: false).title, "")
+        let stored = UserDefaults.standard.object(forKey: "language")
+        defer { UserDefaults.standard.set(stored, forKey: "language") }
+        let shift = { (id: String) in ShiftType(id: id, name: "", start: nil, end: nil, color: "#FFFFFF", vacation: false).title }
+        UserDefaults.standard.set("en", forKey: "language")
+        XCTAssertEqual(shift("Frei"), "Day off")
+        XCTAssertEqual(shift("Urlaub"), "Vacation")
+        XCTAssertEqual(shift("Add"), "Add")
+        UserDefaults.standard.set("de", forKey: "language")
+        XCTAssertEqual(shift("Frei"), "Frei")
+        XCTAssertEqual(shift("Urlaub"), "Urlaub")
+        XCTAssertEqual(shift("Hours"), "Hours")
     }
 }
