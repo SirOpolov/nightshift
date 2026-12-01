@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import GlassUI
 import GlassCalendar
 import GlassExport
@@ -14,6 +15,9 @@ struct SettingsView: View {
     @Environment(Store.self) private var store
     @State private var exportYear = isoCalendar().component(.year, from: .now)
     @State private var exporting = false
+    @State private var importing = false
+    @State private var restoring: Backup?
+    @State private var message: String?
 
     var body: some View {
         NavigationStack {
@@ -54,15 +58,56 @@ struct SettingsView: View {
                 } footer: {
                     Text("Yearly report as PDF or PNG to share, save or print.")
                 }
+                Section {
+                    ShareLink(item: BackupFile(backup: store.backup), preview: SharePreview(tr("Nightshift Backup"))) {
+                        Label("Save Backup", systemImage: "square.and.arrow.up")
+                    }
+                    Button("Restore Backup", systemImage: "square.and.arrow.down") {
+                        importing = true
+                    }
+                } header: {
+                    Text("Backup")
+                } footer: {
+                    Text("Save a backup to Files or send it to yourself. Restoring replaces all entries, overtime and shifts.")
+                }
                 AboutSection()
                 DangerSection(tr("Delete All Data"), message: tr("Every entry and all overtime will be deleted. Your shifts stay.")) {
                     store.clear()
                 }
             }
             .navigationTitle("Settings")
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+                open(result)
+            }
+            .confirmationDialog("Restore this backup?", isPresented: Binding(get: { restoring != nil }, set: { if !$0 { restoring = nil } }), titleVisibility: .visible) {
+                Button("Restore", role: .destructive) {
+                    if let restoring {
+                        store.restore(restoring)
+                        message = tr("Backup restored.")
+                    }
+                }
+            } message: {
+                Text("All entries, overtime and shifts in the app are replaced by the backup.")
+            }
+            .toast($message)
             .sheet(isPresented: $exporting) {
                 ExportSheet(name: tr("Nightshift Report \(String(exportYear))"), report: YearReportPage(report: YearReport(store: store, year: exportYear)))
             }
+        }
+    }
+
+    private func open(_ result: Result<URL, Error>) {
+        do {
+            let url = try result.get()
+            let access = url.startAccessingSecurityScopedResource()
+            defer {
+                if access {
+                    url.stopAccessingSecurityScopedResource()
+                }
+            }
+            restoring = try readBackup(Data(contentsOf: url))
+        } catch {
+            message = error.localizedDescription
         }
     }
 

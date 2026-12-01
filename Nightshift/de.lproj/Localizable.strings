@@ -2,7 +2,10 @@
 "1 vacation day" = "1 Tag Urlaub";
 "A 30 minute break is deducted per work day. Vacation and Day off count 0 hours. Statistics only count days up to today." = "Pro Arbeitstag werden 30 Minuten Pause abgezogen. Urlaub und Frei zählen 0 Stunden. Die Auswertung zählt nur Tage bis heute.";
 "Add" = "Hinzufügen";
+"All entries, overtime and shifts in the app are replaced by the backup." = "Alle Einträge, Überstunden und Schichten in der App werden durch das Backup ersetzt.";
 "At most 23 hours and 59 minutes." = "Höchstens 23 Stunden und 59 Minuten.";
+"Backup restored." = "Backup wiederhergestellt.";
+"Backup" = "Backup";
 "Calendar" = "Kalender";
 "Choose a shift" = "Schicht wählen";
 "Count" = "Anzahl";
@@ -25,10 +28,16 @@
 "Month" = "Monat";
 "Months" = "Monate";
 "New Shift" = "Neue Schicht";
+"Nightshift Backup" = "Nightshift-Backup";
 "Nightshift Report %@" = "Nightshift Auswertung %@";
 "Overtime %@" = "Überstunden %@";
 "Overtime worked" = "Überstunden gemacht";
 "Report %@" = "Auswertung %@";
+"Restore Backup" = "Backup wiederherstellen";
+"Restore this backup?" = "Dieses Backup wiederherstellen?";
+"Restore" = "Wiederherstellen";
+"Save a backup to Files or send it to yourself. Restoring replaces all entries, overtime and shifts." = "Sichere ein Backup in Dateien oder schick es dir selbst. Wiederherstellen ersetzt alle Einträge, Überstunden und Schichten.";
+"Save Backup" = "Backup sichern";
 "Settings" = "Einstellungen";
 "Shift description (e.g. early)" = "Schichtbeschreibung (z. B. früh)";
 "Shift name (e.g. F15)" = "Schichtname (z. B. F15)";
@@ -38,6 +47,7 @@
 "Statistics" = "Auswertung";
 "Tap the end day" = "Endtag tippen";
 "Tap the start day" = "Starttag tippen";
+"This is not a Nightshift backup." = "Das ist kein Nightshift-Backup.";
 "This shift name already exists." = "Diesen Schichtnamen gibt es schon.";
 "Time" = "Zeit";
 "Total" = "Gesamt";

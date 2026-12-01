@@ -26,6 +26,7 @@ A lightweight shift planner for the iPhone. No account, no cloud. Enter your shi
 - **Overtime.** Tap a day and enter hours and minutes. The day shows it in small print.
 - **Statistics.** Hours worked and overtime per year, month and week, vacation days and a count per shift. A 30 minute break is deducted per work day, only days up to today count.
 - **PDF and PNG export.** Yearly report to share, save or print.
+- **Backup.** Save a backup file to Files or send it to yourself, restore it in **Settings → Backup**, also on a new iPhone.
 - **English or German.** Follows the iPhone language, switch in **Settings → Language**, every text changes at once.
 - **Yours.** Light, dark or automatic, your own accent color, the iPhone text size or one of five sizes.
 
@@ -73,7 +74,7 @@ Then start [iloader](https://github.com/nab138/iloader) as AppImage, sign in wit
 ## Updates
 
 > [!IMPORTANT]
-> 1. **Never delete the app.** All your shifts are gone with it.
+> 1. **Never delete the app.** All your shifts are gone with it. Save a backup first in **Settings → Backup**.
 > 2. **Always sign with the same Apple ID.** A different one installs a second app without your data.
 > 3. **Install over the existing app.** Repeat steps 1 and 2, your data stays.
 

@@ -2,7 +2,10 @@
 "1 vacation day" = "1 vacation day";
 "A 30 minute break is deducted per work day. Vacation and Day off count 0 hours. Statistics only count days up to today." = "A 30 minute break is deducted per work day. Vacation and Day off count 0 hours. Statistics only count days up to today.";
 "Add" = "Add";
+"All entries, overtime and shifts in the app are replaced by the backup." = "All entries, overtime and shifts in the app are replaced by the backup.";
 "At most 23 hours and 59 minutes." = "At most 23 hours and 59 minutes.";
+"Backup restored." = "Backup restored.";
+"Backup" = "Backup";
 "Calendar" = "Calendar";
 "Choose a shift" = "Choose a shift";
 "Count" = "Count";
@@ -25,10 +28,16 @@
 "Month" = "Month";
 "Months" = "Months";
 "New Shift" = "New Shift";
+"Nightshift Backup" = "Nightshift Backup";
 "Nightshift Report %@" = "Nightshift Report %@";
 "Overtime %@" = "Overtime %@";
 "Overtime worked" = "Overtime worked";
 "Report %@" = "Report %@";
+"Restore Backup" = "Restore Backup";
+"Restore this backup?" = "Restore this backup?";
+"Restore" = "Restore";
+"Save a backup to Files or send it to yourself. Restoring replaces all entries, overtime and shifts." = "Save a backup to Files or send it to yourself. Restoring replaces all entries, overtime and shifts.";
+"Save Backup" = "Save Backup";
 "Settings" = "Settings";
 "Shift description (e.g. early)" = "Shift description (e.g. early)";
 "Shift name (e.g. F15)" = "Shift name (e.g. F15)";
@@ -38,6 +47,7 @@
 "Statistics" = "Statistics";
 "Tap the end day" = "Tap the end day";
 "Tap the start day" = "Tap the start day";
+"This is not a Nightshift backup." = "This is not a Nightshift backup.";
 "This shift name already exists." = "This shift name already exists.";
 "Time" = "Time";
 "Total" = "Total";

@@ -65,6 +65,20 @@ class Store {
         save()
     }
 
+    var backup: Backup {
+        Backup(entries: entries, overtime: overtime, shiftTypes: shiftTypes)
+    }
+
+    /// Replaces entries, overtime and shift types with those of `backup`.
+    func restore(_ backup: Backup) {
+        entries = backup.entries
+        overtime = backup.overtime
+        shiftTypes = backup.shiftTypes
+        save()
+        saveOvertime()
+        saveShifts()
+    }
+
     func clear() {
         entries = [:]
         overtime = [:]
