@@ -8,6 +8,10 @@ let brand = Brand(name: "Nightshift", accent: turquoiseAccent, accentPolicy: .se
 struct NightshiftApp: App {
     @State private var store = Store()
 
+    init() {
+        migrateTextSize(.standard)
+    }
+
     var body: some Scene {
         WindowGroup {
             TabView {
