@@ -99,7 +99,7 @@ When the signature expires (7 days or 1 year) the app no longer opens, but the d
 GitHub Actions generates the project with [XcodeGen](https://github.com/yonaskolb/XcodeGen), runs the tests and builds an unsigned `Nightshift.ipa` on every push to `main`. A `v*` tag publishes it as a release.
 
 ```sh
-git tag v1.2 && git push origin v1.2
+git tag v1.2.1 && git push origin v1.2.1
 ```
 
 Texts are written in English in the code, German lives in `Nightshift/de.lproj`.
