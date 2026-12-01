@@ -20,6 +20,7 @@
 "Export PDF" = "PDF exportieren";
 "Export" = "Export";
 "Fr" = "Fr";
+"Frei" = "Frei";
 "Hours worked" = "Stunden gearbeitet";
 "Hours" = "Stunden";
 "Minutes" = "Minuten";
@@ -48,6 +49,7 @@
 "Time" = "Zeit";
 "Total" = "Gesamt";
 "Tu" = "Di";
+"Urlaub" = "Urlaub";
 "Vacation days" = "Urlaubstage";
 "Vacation" = "Urlaub";
 "We" = "Mi";

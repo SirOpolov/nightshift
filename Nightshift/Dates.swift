@@ -1,12 +1,15 @@
 import Foundation
+import GlassUI
 
-let calendar: Calendar = {
+var calendar: Calendar {
     var calendar = Calendar(identifier: .iso8601)
-    calendar.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+    calendar.locale = appLocale()
     return calendar
-}()
+}
 
-let weekdays = [String(localized: "Mo"), String(localized: "Tu"), String(localized: "We"), String(localized: "Th"), String(localized: "Fr"), String(localized: "Sa"), String(localized: "Su")]
+var weekdays: [String] {
+    [tr("Mo"), tr("Tu"), tr("We"), tr("Th"), tr("Fr"), tr("Sa"), tr("Su")]
+}
 
 func day(_ year: Int, _ month: Int, _ day: Int) -> Date {
     calendar.date(from: DateComponents(year: year, month: month, day: day))!

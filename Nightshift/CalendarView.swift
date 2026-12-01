@@ -1,4 +1,5 @@
 import SwiftUI
+import GlassUI
 
 struct CalendarView: View {
     @Environment(Store.self) private var store
@@ -88,9 +89,9 @@ struct CalendarView: View {
 
     private var hint: String {
         if tool == nil {
-            return String(localized: "Choose a shift")
+            return tr("Choose a shift")
         }
-        return start == nil ? String(localized: "Tap the start day") : String(localized: "Tap the end day")
+        return start == nil ? tr("Tap the start day") : tr("Tap the end day")
     }
 
     private var monthView: some View {
@@ -138,7 +139,7 @@ struct CalendarView: View {
                     ForEach(store.shiftTypes) { shift in
                         chip(shift.id, shift.title, shift.tint)
                     }
-                    chip("", String(localized: "Delete"), .white)
+                    chip("", tr("Delete"), .white)
                 }
                 .padding(.horizontal, 12)
             }

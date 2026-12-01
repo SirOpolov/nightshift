@@ -1,4 +1,5 @@
 import SwiftUI
+import GlassUI
 
 struct ShiftEditor: View {
     @Environment(Store.self) private var store
@@ -48,7 +49,7 @@ struct ShiftEditor: View {
                 .buttonStyle(.glass)
                 .disabled(selected.isEmpty)
                 .confirmationDialog(
-                    selected.count == 1 ? String(localized: "Delete shift?") : String(localized: "Delete \(selected.count) shifts?"),
+                    selected.count == 1 ? tr("Delete shift?") : tr("Delete \(selected.count) shifts?"),
                     isPresented: $confirmDelete,
                     titleVisibility: .visible
                 ) {

@@ -1,4 +1,5 @@
 import SwiftUI
+import GlassUI
 
 struct YearReport {
     let year: Int
@@ -20,7 +21,7 @@ struct YearReport {
 
 @MainActor
 func renderReport(_ report: YearReport) -> URL? {
-    let url = URL.temporaryDirectory.appending(path: String(localized: "Nightshift Report \(String(report.year))") + ".pdf")
+    let url = URL.temporaryDirectory.appending(path: tr("Nightshift Report \(String(report.year))") + ".pdf")
     var box = CGRect(x: 0, y: 0, width: 595, height: 842)
     guard let context = CGContext(url as CFURL, mediaBox: &box, nil) else { return nil }
     let renderer = ImageRenderer(content: ReportPage(report: report).environment(\.colorScheme, .light))
@@ -52,21 +53,21 @@ struct ReportPage: View {
             }
             ReportTable(
                 title: "Months",
-                header: [String(localized: "Month"), String(localized: "Work days"), String(localized: "Vacation"), String(localized: "Hours")],
+                header: [tr("Month"), tr("Work days"), tr("Vacation"), tr("Hours")],
                 rows: (0..<12).map { index in
                     let stats = report.months[index]
                     return [monthName(index + 1), String(report.workDays(stats)), String(stats.vacationDays), hours(stats.minutes)]
                 },
-                total: [String(localized: "Total"), String(report.workDays(report.total)), String(report.total.vacationDays), hours(report.total.minutes)]
+                total: [tr("Total"), String(report.workDays(report.total)), String(report.total.vacationDays), hours(report.total.minutes)]
             )
             ReportTable(
                 title: "Shifts",
-                header: [String(localized: "Shift"), String(localized: "Time"), String(localized: "Count"), String(localized: "Hours")],
+                header: [tr("Shift"), tr("Time"), tr("Count"), tr("Hours")],
                 rows: report.shifts.map { shift in
                     let count = report.total.counts[shift.id] ?? 0
                     return [shift.label, shift.time, String(count), hours(count * shift.minutes)]
                 },
-                total: [String(localized: "Total"), "", String(report.total.counts.values.reduce(0, +)), hours(report.total.minutes)]
+                total: [tr("Total"), "", String(report.total.counts.values.reduce(0, +)), hours(report.total.minutes)]
             )
             Spacer(minLength: 0)
         }

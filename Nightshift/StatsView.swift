@@ -1,4 +1,5 @@
 import SwiftUI
+import GlassUI
 
 struct StatsView: View {
     @Environment(Store.self) private var store
@@ -86,7 +87,7 @@ struct SummaryCard: View {
                     total("Hours worked", stats.minutes)
                     total("Overtime worked", stats.overtime)
                 }
-                Label(stats.vacationDays == 1 ? String(localized: "1 vacation day") : String(localized: "\(stats.vacationDays) vacation days"), systemImage: "sun.max.fill")
+                Label(stats.vacationDays == 1 ? tr("1 vacation day") : tr("\(stats.vacationDays) vacation days"), systemImage: "sun.max.fill")
                     .font(.subheadline.weight(.semibold))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 6)

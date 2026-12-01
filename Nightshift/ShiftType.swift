@@ -1,4 +1,5 @@
 import SwiftUI
+import GlassUI
 
 struct ShiftType: Codable, Identifiable, Hashable {
     let id: String
@@ -17,8 +18,14 @@ struct ShiftType: Codable, Identifiable, Hashable {
         return duration - 30
     }
 
+    /// The shift name in the app language for Vacation and Day off, as entered for every other shift, so a shift
+    /// named like a text of the app is never translated.
     var title: String {
-        Bundle.main.localizedString(forKey: id, value: id, table: "Shifts")
+        switch id {
+        case "Urlaub": tr("Urlaub")
+        case "Frei": tr("Frei")
+        default: id
+        }
     }
 
     var label: String {

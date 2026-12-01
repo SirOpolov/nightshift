@@ -1,4 +1,5 @@
 import SwiftUI
+import GlassUI
 
 struct OvertimeForm: View {
     @Environment(Store.self) private var store
@@ -25,7 +26,7 @@ struct OvertimeForm: View {
                     }
                 }
             }
-            .navigationTitle(String(localized: "Overtime \(date.formatted(.dateTime.day().month(.twoDigits)))"))
+            .navigationTitle(tr("Overtime \(date.formatted(.dateTime.day().month(.twoDigits).locale(appLocale())))"))
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) {
                 HStack(spacing: 12) {
