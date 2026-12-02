@@ -15,7 +15,7 @@ iOS 26 SwiftUI shift planner. App code in `Nightshift/`, tests in `NightshiftTes
 - After a push: `gh run list --limit 1`, `gh run watch <id> --exit-status`, on failure `gh run view <id> --log-failed`.
 
 ## Where code goes
-- Theme, settings sections, language, calendar grid and dates, forms and export come from the `GlassSkeleton` package (`GlassUI`, `GlassCalendar`, `GlassExport`). Use them, never copy their code into the app. Generic changes belong in glass-skeleton, released as a new tag first.
+- Theme, settings sections, language, calendar grid and dates, forms, export and JSON data files come from the `GlassSkeleton` package (`GlassUI`, `GlassCalendar`, `GlassExport`, `GlassStorage`). Use them, never copy their code into the app. Generic changes belong in glass-skeleton, released as a new tag first.
 - App specific code stays here: shift types, `Store`, `Stats`, `Backup`, report content, views.
 
 ## Conventions

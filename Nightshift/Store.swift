@@ -2,19 +2,7 @@ import Foundation
 import Observation
 import GlassUI
 import GlassCalendar
-
-/// The decoded content of a JSON file, nil when there is no file. A file that cannot be read is first copied to
-/// "<name>.damaged.json", so the next save cannot overwrite what is left of it.
-func loadJSON<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
-    guard let data = try? Data(contentsOf: url) else { return nil }
-    if let value = try? JSONDecoder().decode(type, from: data) {
-        return value
-    }
-    let copy = url.deletingPathExtension().appendingPathExtension("damaged.json")
-    try? FileManager.default.removeItem(at: copy)
-    try? FileManager.default.copyItem(at: url, to: copy)
-    return nil
-}
+import GlassStorage
 
 @Observable
 class Store {
@@ -28,9 +16,9 @@ class Store {
     private let colors = ["#F8C8DC", "#A8E6CF", "#FFCBA4", "#D7BDE2", "#B5D8F7", "#FFF3A3"]
 
     init() {
-        entries = loadJSON([String: String].self, from: file) ?? [:]
-        overtime = loadJSON([String: Int].self, from: overtimeFile) ?? [:]
-        if let saved = loadJSON([ShiftType].self, from: shiftFile) {
+        entries = loadJSONFile([String: String].self, from: file) ?? [:]
+        overtime = loadJSONFile([String: Int].self, from: overtimeFile) ?? [:]
+        if let saved = loadJSONFile([ShiftType].self, from: shiftFile) {
             shiftTypes = saved
         } else {
             shiftTypes = startShifts(hasEntries: !entries.isEmpty)
@@ -111,7 +99,7 @@ class Store {
 
     private func write<T: Encodable>(_ value: T, to url: URL) {
         do {
-            try JSONEncoder().encode(value).write(to: url, options: .atomic)
+            try saveJSONFile(value, to: url)
         } catch {
             saveError = tr("Your changes could not be saved. \(error.localizedDescription)")
         }
