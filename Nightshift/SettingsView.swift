@@ -65,6 +65,16 @@ struct SettingsView: View {
                     Button("Restore Backup", systemImage: "square.and.arrow.down") {
                         importing = true
                     }
+                    .confirmationDialog("Restore this backup?", isPresented: Binding(get: { restoring != nil }, set: { if !$0 { restoring = nil } }), titleVisibility: .visible) {
+                        Button("Restore", role: .destructive) {
+                            if let restoring {
+                                store.restore(restoring)
+                                message = tr("Backup restored.")
+                            }
+                        }
+                    } message: {
+                        Text("All entries, overtime and shifts in the app are replaced by the backup.")
+                    }
                 } header: {
                     Text("Backup")
                 } footer: {
@@ -78,16 +88,6 @@ struct SettingsView: View {
             .navigationTitle("Settings")
             .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
                 open(result)
-            }
-            .confirmationDialog("Restore this backup?", isPresented: Binding(get: { restoring != nil }, set: { if !$0 { restoring = nil } }), titleVisibility: .visible) {
-                Button("Restore", role: .destructive) {
-                    if let restoring {
-                        store.restore(restoring)
-                        message = tr("Backup restored.")
-                    }
-                }
-            } message: {
-                Text("All entries, overtime and shifts in the app are replaced by the backup.")
             }
             .toast($message)
             .sheet(isPresented: $exporting) {
